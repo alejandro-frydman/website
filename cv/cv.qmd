@@ -1,10 +1,11 @@
 ---
-title: CV
+title: Resume
 execute:
   freeze: true
 engine: knitr
 page-layout: full
 resources:
+  - "frydman_resume.pdf"
   - "frydman_cv.pdf"
 ---
 
@@ -20,10 +21,25 @@ resources:
 .cv-container embed {
     display: block;
 }
+/* Primary resume download button and smaller secondary CV link */
+.cv-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+}
+.cv-links .secondary-link {
+    font-size: 0.9rem;
+}
 ```
 
 ```{=html}
+<div class="cv-links">
+  <a class="btn btn-primary" href="frydman_resume.pdf" target="_blank">Download resume (PDF)</a>
+  <a class="secondary-link" href="frydman_cv.pdf" target="_blank">Full academic CV</a>
+</div>
 <div class="cv-container">
-  <embed src="frydman_cv.pdf" type="application/pdf" width="100%" height="1000px"/>
+  <embed src="frydman_resume.pdf" type="application/pdf" width="100%" height="1000px"/>
 </div>
 ```

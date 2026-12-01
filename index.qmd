@@ -4,6 +4,9 @@ about:
   image-shape: rounded
   image: "img/pic3.jpg"
   links:
+    - icon: file-earmark-person
+      text: Resume
+      href: cv/frydman_resume.pdf
     - icon: envelope
       text: Email
       href: "mailto:afrydman@mit.edu"

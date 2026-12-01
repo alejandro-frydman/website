@@ -1,5 +1,10 @@
 ---
 title: Research
+# Side table of contents listing only the section headings (h2), not paper titles (h4)
+toc: true
+toc-location: left
+toc-depth: 2
+toc-title: "Sections"
 resources:
   - "measuringattentiveness_2024.pdf"
   - "Frydman_and_Flores_2026.pdf"

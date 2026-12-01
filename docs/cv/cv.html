@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>CV – Alejandro Frydman</title>
+<title>Resume – Alejandro Frydman</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -81,7 +81,7 @@ ul.task-list li input[type="checkbox"] {
   </li>  
   <li class="nav-item">
     <a class="nav-link active" href="../cv/cv.html" aria-current="page"> 
-<span class="menu-text">CV</span></a>
+<span class="menu-text">Resume</span></a>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
@@ -100,7 +100,7 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">CV</h1>
+<h1 class="title">Resume</h1>
 </div>
 
 
@@ -130,10 +130,25 @@ ul.task-list li input[type="checkbox"] {
 .cv-container embed {
     display: block;
 }
+/* Primary resume download button and smaller secondary CV link */
+.cv-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+}
+.cv-links .secondary-link {
+    font-size: 0.9rem;
+}
 </style>
 </div>
+<div class="cv-links">
+  <a class="btn btn-primary" href="frydman_resume.pdf" target="_blank">Download resume (PDF)</a>
+  <a class="secondary-link" href="frydman_cv.pdf" target="_blank">Full academic CV</a>
+</div>
 <div class="cv-container">
-  <embed src="frydman_cv.pdf" type="application/pdf" width="100%" height="1000px">
+  <embed src="frydman_resume.pdf" type="application/pdf" width="100%" height="1000px">
 </div>
 
 

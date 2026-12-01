@@ -23,7 +23,7 @@ website:
         href: index.qmd
       - text: "Research"
         href: research/research.qmd
-      - text: "CV"
+      - text: "Resume"
         href: cv/cv.qmd
 
 execute:

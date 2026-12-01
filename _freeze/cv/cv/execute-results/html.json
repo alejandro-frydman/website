@@ -1,8 +1,8 @@
 {
-  "hash": "5becece08195abb529780a2ea01b0ac1",
+  "hash": "63294f40aae20c268e8647beb1a501c6",
   "result": {
     "engine": "knitr",
-    "markdown": "---\ntitle: CV\nexecute:\n  freeze: true\nengine: knitr\npage-layout: full\nresources:\n  - \"frydman_cv.pdf\"\n---\n\n::: {.cell}\n<style type=\"text/css\">\n#quarto-content.page-columns {\n    display: block !important;\n}\n#quarto-document-content {\n    max-width: 850px;\n    margin: 0 auto;\n    padding: 0 2rem;\n}\n.cv-container embed {\n    display: block;\n}\n</style>\n:::\n\n```{=html}\n<div class=\"cv-container\">\n  <embed src=\"frydman_cv.pdf\" type=\"application/pdf\" width=\"100%\" height=\"1000px\"/>\n</div>\n```\n",
+    "markdown": "---\ntitle: Resume\nexecute:\n  freeze: true\nengine: knitr\npage-layout: full\nresources:\n  - \"frydman_resume.pdf\"\n  - \"frydman_cv.pdf\"\n---\n\n::: {.cell}\n<style type=\"text/css\">\n#quarto-content.page-columns {\n    display: block !important;\n}\n#quarto-document-content {\n    max-width: 850px;\n    margin: 0 auto;\n    padding: 0 2rem;\n}\n.cv-container embed {\n    display: block;\n}\n/* Primary resume download button and smaller secondary CV link */\n.cv-links {\n    display: flex;\n    align-items: center;\n    flex-wrap: wrap;\n    gap: 1.25rem;\n    margin-bottom: 1.5rem;\n}\n.cv-links .secondary-link {\n    font-size: 0.9rem;\n}\n</style>\n:::\n\n```{=html}\n<div class=\"cv-links\">\n  <a class=\"btn btn-primary\" href=\"frydman_resume.pdf\" target=\"_blank\">Download resume (PDF)</a>\n  <a class=\"secondary-link\" href=\"frydman_cv.pdf\" target=\"_blank\">Full academic CV</a>\n</div>\n<div class=\"cv-container\">\n  <embed src=\"frydman_resume.pdf\" type=\"application/pdf\" width=\"100%\" height=\"1000px\"/>\n</div>\n```\n",
     "supporting": [],
     "filters": [
       "rmarkdown/pagebreak.lua"
