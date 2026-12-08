@@ -109,7 +109,7 @@ a {
 // Quarto's "trestles" layout puts photo + links in .about-entity
 // and the About text in .about-contents. We make the left column narrow.
 div.quarto-about-trestles .about-entity {
-  flex: 0 0 13em;
+  flex: 0 0 18em;
   align-items: flex-start;
   text-align: left;
   padding-right: 2em;
@@ -117,7 +117,7 @@ div.quarto-about-trestles .about-entity {
 
 // Square photo, no frame or shadow
 div.quarto-about-trestles .about-entity .about-image {
-  width: 13em !important;   // !important beats the inline width Quarto adds
+  width: 18em !important;   // !important beats the inline width Quarto adds
   aspect-ratio: 1 / 1;
   object-fit: cover;
   object-position: center;
@@ -272,10 +272,10 @@ nav[role="doc-toc"] a {
     padding-top: 2em !important;
   }
   div.quarto-about-trestles .about-entity {
-    flex: 0 0 11em;
+    flex: 0 0 15em;
   }
   div.quarto-about-trestles .about-entity .about-image {
-    width: 11em !important;
+    width: 15em !important;
   }
 }
 
@@ -287,7 +287,7 @@ nav[role="doc-toc"] a {
   }
   div.quarto-about-trestles .about-entity {
     display: grid !important;
-    grid-template-columns: 8em minmax(0, 1fr);
+    grid-template-columns: 10em minmax(0, 1fr);
     column-gap: 1.2em;
     align-items: start;
     padding-right: 0;
@@ -296,7 +296,7 @@ nav[role="doc-toc"] a {
   div.quarto-about-trestles .about-entity .about-image {
     grid-column: 1;
     grid-row: 1 / span 2;
-    width: 8em !important;
+    width: 10em !important;
     margin-bottom: 0;
   }
   div.quarto-about-trestles .about-entity .quarto-title-block {
