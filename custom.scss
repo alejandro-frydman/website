@@ -1,268 +1,349 @@
 /*-- scss:defaults --*/
 
+// ============================================================
+// Site look: "plain page" style (Dec 2026 redesign)
+// Light grey background, plain Arial-style sans everywhere,
+// one oxblood accent used only for link underlines and lists.
+// ============================================================
+
+// Font: Arimo is a free Google font with the same shapes as Arial
+@import url('https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+
 // Colors
-$charcoal: #2d3748;
-$charcoal-light: #4a5568;
-$charcoal-lighter: #718096;
-$pop-color: $charcoal-light;  // grey accent, used for links and highlights
-$off-white: #f7fafc;
-$white: #ffffff;
+$paper: #efefed;        // light grey page background
+$ink: #1c1c1c;          // main text
+$muted: #5f5f5c;        // secondary text (authors, venues, nav)
+$rule-color: #d3d3cf;   // thin lines
+$panel: #e6e6e3;        // abstract box background
+$accent: #7b2d26;       // oxblood, for link underlines and link lists
 
-// Apply colors
-$primary: $charcoal;
-$link-color: $pop-color;
-$body-color: $charcoal;
-$headings-color: $charcoal;
+// Tell Bootstrap/Quarto to use these
+$body-bg: $paper;
+$body-color: $ink;
+$primary: $ink;
+$link-color: $ink;
+$headings-color: $ink;
 
-// Fonts - Google Fonts
-@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Work+Sans:wght@300;400;500;600;700&display=swap');
+// Fonts
+$font-family-sans-serif: 'Arimo', Arial, Helvetica, sans-serif;
+$headings-font-family: 'Arimo', Arial, Helvetica, sans-serif;
+$headings-font-weight: 400;
 
-$font-family-sans-serif: 'Work Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-$headings-font-family:'Work Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-
-// Font sizes
+// Sizes (15px body text)
+$font-size-root: 15px;
 $font-size-base: 1rem;
-$h1-font-size: 2.25rem;
-$h2-font-size: 1.75rem;
-$h3-font-size: 1.35rem;
-
-// Spacing
-$spacer: 1rem;
+$h1-font-size: 2rem;
+$h2-font-size: 1.35rem;
+$h3-font-size: 1.15rem;
 
 /*-- scss:rules --*/
 
-// Body styling
+// ---------- Page basics ----------
 body {
+  background-color: $paper;
+  color: $ink;
+  line-height: 1.65;
+}
+
+// ---------- Headings: plain, regular weight, no underline rules ----------
+h1, h2, h3, h4, h5, h6, .title {
   font-weight: 400;
-  line-height: 1.7;
-  color: $charcoal;
+  color: $ink;
 }
-
-// Headings
-h1, h2, h3, h4, h5, h6 {
-  font-family: $headings-font-family;
-  font-weight: 700;
-  color: $charcoal;
-  margin-bottom: 1rem;
-}
-
-h1 {
-  font-size: $h1-font-size;
-}
-
 h2 {
-  font-size: $h2-font-size;
-  border-bottom: 2px solid $charcoal-lighter;
-  padding-bottom: 0.5rem;
-  margin-top: 2.5rem;
+  border-bottom: none !important;
+  margin-top: 2.2rem;
+  margin-bottom: 0.8rem;
 }
 
-h3 {
-  font-size: $h3-font-size;
-  margin-top: 1.5rem;
-}
-
-// Links
+// ---------- Text links: dark text with a thin oxblood underline ----------
 a {
-  color: $pop-color;
+  color: $ink;
   text-decoration: underline;
-  text-decoration-color: $charcoal-lighter;
-  text-underline-offset: 2px;
-  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+  text-decoration-color: $accent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
 
   &:hover {
-    color: $charcoal;
-    text-decoration-color: $charcoal;
+    color: $accent;
   }
 }
 
-// Navbar
+// ---------- Top bar: same grey as the page, thin line underneath ----------
 .navbar {
-  font-family: $font-family-sans-serif;
-  font-weight: 500;
-  letter-spacing: 0.02em;
+  background-color: $paper !important;
+  border-bottom: 1px solid $rule-color;
+  padding: 0.8rem 1.25rem;
 
-  .navbar-brand {
-    font-family: $headings-font-family;
-    font-weight: 700;
-    font-size: 1.25rem;
+  .navbar-brand,
+  .navbar-title {
+    color: $ink !important;
+    font-weight: 400;
+    font-size: 1.3rem;
   }
 
+  // Menu items in lowercase: home, research, resume
   .nav-link {
-    color: #a0aec0 !important; // grey nav text on the black header
-    padding: 0.5rem 1rem;
+    color: $muted !important;
+    text-transform: lowercase;
+    padding: 0.4rem 0.8rem !important;
+
+    &:hover,
+    &.active {
+      color: $ink !important;
+    }
+
+    // Small oxblood line under the page you're on
+    &.active .menu-text {
+      border-bottom: 1px solid $accent;
+    }
+  }
+
+  // Make the phone menu icon dark on the light bar
+  .navbar-toggler-icon {
+    filter: invert(0.6);
+  }
+}
+
+// ---------- Homepage: slim info column on the left ----------
+// Quarto's "trestles" layout puts photo + links in .about-entity
+// and the About text in .about-contents. We make the left column narrow.
+div.quarto-about-trestles .about-entity {
+  flex: 0 0 13em;
+  align-items: flex-start;
+  text-align: left;
+  padding-right: 2em;
+}
+
+// Square photo, no frame or shadow
+div.quarto-about-trestles .about-entity .about-image {
+  width: 13em !important;   // !important beats the inline width Quarto adds
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  margin-bottom: 1em;
+}
+
+// Short title lines under the photo (from the "subtitle" in index.qmd)
+div.quarto-about-trestles .about-entity .quarto-title-block {
+  margin: 0;
+  .quarto-title {
+    margin: 0;
+  }
+  .subtitle,
+  p.subtitle {
+    margin-top: 0 !important;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: $muted;
+    margin: 0 0 0.9em 0;
+  }
+}
+
+// Profile links as a plain list of underlined oxblood words (no buttons, no icons)
+div.quarto-about-trestles .about-entity .about-links {
+  flex-direction: column;
+  align-items: flex-start;
+  row-gap: 0.15em;
+  margin-top: 0;
+  padding-bottom: 1em;
+
+  .about-link {
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    background: transparent;
+    font-size: 0.92rem;
+    text-align: left;
+    color: $accent;
+    text-decoration: underline;
+    text-decoration-color: $accent;
+    text-underline-offset: 3px;
 
     &:hover {
-      color: #ffffff !important;
+      color: $ink;
+    }
+
+    i.bi {
+      display: none;
     }
   }
 }
 
-// About page / homepage styling
-.about-entity {
-  .about-links {
-    margin-top: 1.5rem;
-
-    a {
-      display: inline-flex;
-      align-items: center;
-      padding: 0.5rem 1rem;
-      margin: 0.25rem;
-      background-color: $charcoal;
-      color: $white !important;
-      border-radius: 4px;
-      font-size: 0.9rem;
-      font-weight: 500;
-      text-decoration: none;
-      transition: background-color 0.2s ease;
-
-      &:hover {
-        background-color: $charcoal-light;
-        text-decoration: none;
-      }
-
-      i {
-        margin-right: 0.5rem;
-      }
-    }
-  }
+// Remove the grey divider line between the two columns
+div.quarto-about-trestles .about-contents {
+  border-left: none;
+  padding-left: 1em;
 }
 
-// Content container
-.content {
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 2rem 1rem;
-}
-
-// Research page styling
-.paper {
-  margin-bottom: 2rem;
-  padding-bottom: 1.5rem;
-  border-bottom: 1px solid #e2e8f0;
+// ---------- Research page ----------
+.paper-entry {
+  margin-bottom: 1.6rem;
+  padding-bottom: 1.4rem;
+  border-bottom: 1px solid $rule-color;
 
   &:last-child {
     border-bottom: none;
   }
-}
 
-.paper-title {
-  font-family: $headings-font-family;
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: $charcoal;
-  margin-bottom: 0.5rem;
-}
+  h4 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: $ink;
+    margin-bottom: 0.35rem;
+  }
 
-.paper-authors {
-  font-size: 0.95rem;
-  color: $charcoal-light;
-  margin-bottom: 0.5rem;
-}
+  .authors {
+    color: $muted;
+    font-size: 0.95rem;
+  }
 
-.paper-venue {
-  font-size: 0.9rem;
-  font-style: italic;
-  color: $charcoal-lighter;
-  margin-bottom: 0.75rem;
-}
+  .venue {
+    color: $muted;
+    font-style: italic;
+    font-size: 0.92rem;
+  }
 
-.paper-links {
-  margin-bottom: 0.75rem;
-
-  a {
+  // "Paper" and "DOI" as plain underlined oxblood words
+  a.paper-link {
     display: inline-block;
-    padding: 0.3rem 0.75rem;
-    margin-right: 0.5rem;
-    background-color: $pop-color;
-    color: $white !important;
-    border-radius: 3px;
-    font-size: 0.85rem;
-    font-weight: 500;
+    color: $accent;
+    text-decoration: underline;
+    text-decoration-color: $accent;
+    font-size: 0.92rem;
+    margin-right: 1rem;
 
     &:hover {
-      background-color: darken($pop-color, 10%);
-      text-decoration: none;
+      color: $ink;
     }
   }
 }
 
-// Collapsible abstract styling
-.abstract-toggle {
-  background: none;
-  border: 1px solid $charcoal-lighter;
-  color: $charcoal;
-  padding: 0.3rem 0.75rem;
-  font-size: 0.85rem;
-  cursor: pointer;
-  border-radius: 3px;
-  transition: all 0.2s ease;
+// "Show Abstract" toggle and the abstract box
+details summary {
+  color: $muted;
+  font-size: 0.9rem;
+}
+details .abstract-text {
+  background-color: $panel;
+  border-left: 2px solid $accent;
+}
+
+// Left "Sections" menu on the Research page
+#TOC a,
+nav[role="doc-toc"] a {
+  color: $muted;
+  text-decoration: none;
+
+  &.active {
+    color: $ink;
+    border-left-color: $accent !important;
+  }
+}
+
+// ---------- Resume page button: plain dark button ----------
+.btn-primary {
+  background-color: $ink;
+  border-color: $ink;
+  color: $paper;
+  border-radius: 0;
 
   &:hover {
-    background-color: $off-white;
+    background-color: $accent;
+    border-color: $accent;
   }
 }
 
-.abstract-content {
-  margin-top: 1rem;
-  padding: 1rem;
-  background-color: $off-white;
-  border-left: 3px solid $pop-color;
-  font-size: 0.95rem;
-  line-height: 1.6;
+// ---------- Footer ----------
+.nav-footer {
+  background-color: $paper;
+  border-top: 1px solid $rule-color;
+  color: $muted;
 }
 
-// Dissertation section
-.dissertation {
-  background-color: $off-white;
-  padding: 1.5rem;
-  border-radius: 5px;
-  margin-bottom: 2rem;
-  border-left: 4px solid $pop-color;
-
-  .paper-title {
-    font-size: 1.25rem;
-  }
-}
-
-// Crop the homepage photo to a portrait frame instead of its native landscape shape
-div.quarto-about-trestles .about-image {
-  aspect-ratio: 4 / 5;
-  width: 20em;
-  object-position: center;
-}
-
-// Mobile / tablet tweaks (matches Quarto's trestles breakpoint)
-@media (max-width: 991.98px) {
-  // Trestles sets padding-top to 0 on small screens, so the photo butted up
-  // against the navbar. Add the space back.
+// ---------- Medium windows (tablets, narrow browser windows) ----------
+// Quarto stacks the two columns below 992px wide. We keep the sidebar
+// next to the text down to 700px, with a slightly narrower photo.
+@media (min-width: 700px) and (max-width: 991.98px) {
   div.quarto-about-trestles {
+    flex-direction: row;
     padding-top: 2em !important;
   }
-
-  // Squarer crop on mobile so both shoulders stay in frame
-  div.quarto-about-trestles .about-image {
-    aspect-ratio: 1 / 1;
-    width: min(20em, 100%);
+  div.quarto-about-trestles .about-entity {
+    flex: 0 0 11em;
   }
+  div.quarto-about-trestles .about-entity .about-image {
+    width: 11em !important;
+  }
+}
 
-  // Quarto truncates the brand with an ellipsis ("Alejandro Fry...").
-  // Let it use more of the bar and shrink the font a touch so the full name fits.
+// ---------- Phones (below 700px) ----------
+// Photo on the left, title lines and links on the right, then the About text.
+@media (max-width: 699.98px) {
+  div.quarto-about-trestles {
+    padding-top: 1.5em !important;
+  }
+  div.quarto-about-trestles .about-entity {
+    display: grid !important;
+    grid-template-columns: 8em minmax(0, 1fr);
+    column-gap: 1.2em;
+    align-items: start;
+    padding-right: 0;
+    margin-bottom: 0.5em;
+  }
+  div.quarto-about-trestles .about-entity .about-image {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    width: 8em !important;
+    margin-bottom: 0;
+  }
+  div.quarto-about-trestles .about-entity .quarto-title-block {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  div.quarto-about-trestles .about-entity .about-links {
+    grid-column: 2;
+    grid-row: 2;
+    padding-bottom: 0;
+  }
+  div.quarto-about-trestles .about-contents {
+    padding-left: 0;
+  }
+}
+
+// ---------- Top bar on phones and tablets (same breakpoint Quarto uses) ----------
+@media (max-width: 991.98px) {
+  // Keep the full name visible in the top bar
   .navbar-brand-container {
-    max-width: calc(100% - 60px);
+    max-width: 100%;
   }
-
   .navbar .navbar-brand {
-    font-size: 1.1rem;
+    font-size: 1.15rem;
     overflow: visible;
     text-overflow: clip;
   }
+
+  // Open phone menu uses the page background
+  .navbar-collapse {
+    background-color: $paper;
+  }
 }
 
-// Footer
-.nav-footer {
-  background-color: $charcoal;
-  color: rgba(255, 255, 255, 0.7);
-  padding: 1rem 0;
-  font-size: 0.9rem;
+// ---------- Top bar on small phones ----------
+// Not enough room for the name and the three links on one line,
+// so the name goes on top and the links sit underneath it.
+@media (max-width: 575.98px) {
+  .navbar .navbar-container {
+    flex-wrap: wrap;
+  }
+  .navbar .navbar-brand-container {
+    flex: 0 0 100%;
+    margin: 0 !important;
+  }
+  .navbar .navbar-nav {
+    flex-direction: row;
+    margin-left: -0.8rem !important;  // line the first link up with the name (beats Bootstrap ms-auto)
+  }
 }

@@ -17,7 +17,8 @@ website:
 
   navbar:
     pinned: true
-    background: "#333333"
+    collapse: false   # always show the three menu links, never fold them into a menu button
+    background: "#efefed"
     right:
       - text: "Home"
         href: index.qmd
@@ -37,4 +38,4 @@ format:
     css: styles.css
     toc: false
     page-layout: full
-    mainfont: "Work Sans"
+    mainfont: "Arimo, Arial, Helvetica, sans-serif"

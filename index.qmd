@@ -1,4 +1,5 @@
 ---
+subtitle: "PhD Candidate<br>Department of Political Science<br>MIT"
 about:
   template: trestles
   image-shape: rounded
