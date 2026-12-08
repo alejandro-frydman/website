@@ -2,34 +2,39 @@
   "updated": "2026-12-08",
   "albums": [
     {
-      "title": "Acetone",
-      "artist": "Acetone",
-      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/6e9c3beb63d06d20e6d37d1282c988c2.jpg",
-      "url": "https://www.last.fm/music/Acetone/Acetone"
+      "title": "Fear On My Own Time",
+      "artist": "Guiding Light",
+      "plays": 17,
+      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/60f5a8113fbbb2af3cb61717247821f0.jpg",
+      "url": "https://www.last.fm/music/Guiding+Light/Fear+On+My+Own+Time"
     },
     {
-      "title": "This Is How You Smile",
-      "artist": "Helado Negro",
-      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/e56b3a0f223286363c1708f5c5d4910a.jpg",
-      "url": "https://www.last.fm/music/Helado+Negro/This+Is+How+You+Smile"
+      "title": "Firewater",
+      "artist": "Silkworm",
+      "plays": 16,
+      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/bc2b35e3fedda88361b2f03f6d04ef5f.jpg",
+      "url": "https://www.last.fm/music/Silkworm/Firewater"
     },
     {
-      "title": "dance! skip! hop! (feat. Jason Roebke, Mary Halvorson & Tomas Fujiwara)",
-      "artist": "Tomeka Reid",
-      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/4128a6eb29f94943c9d206c08e625904.jpg",
-      "url": "https://www.last.fm/music/Tomeka+Reid/dance%21+skip%21+hop%21+%28feat.+Jason+Roebke%2C+Mary+Halvorson+%26+Tomas+Fujiwara%29"
+      "title": "Light Up Gold",
+      "artist": "Parquet Courts",
+      "plays": 14,
+      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/a26fc839a2626a13b3a0976177b58e9e.jpg",
+      "url": "https://www.last.fm/music/Parquet+Courts/Light+Up+Gold"
     },
     {
-      "title": "Aerial M",
-      "artist": "Aerial M",
-      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/503e31e23d4bf51ba7fd78061d6f99aa.jpg",
-      "url": "https://www.last.fm/music/Aerial+M/Aerial+M"
+      "title": "Solex vs. The Hitmeister",
+      "artist": "Solex",
+      "plays": 12,
+      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/d466a3c0c9daa0805acdaf985b610327.jpg",
+      "url": "https://www.last.fm/music/Solex/Solex+vs.+The+Hitmeister"
     },
     {
-      "title": "The Writer of it All - II",
-      "artist": "En Attendant Ana",
-      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/4bb7f0f7f04d013aeea7994fd92eb7ab.jpg",
-      "url": "https://www.last.fm/music/En+Attendant+Ana/The+Writer+of+it+All+-+II"
+      "title": "Punching the Clown",
+      "artist": "Lambchop",
+      "plays": 12,
+      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/0a624afbb95864fcd8d8349da9cad4f4.png",
+      "url": "https://www.last.fm/music/Lambchop/Punching+the+Clown"
     }
   ],
   "films": [
