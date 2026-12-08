@@ -440,10 +440,15 @@ nav[role="doc-toc"] a {
   }
 }
 
-// Small grey line under each "now" heading ("Most played this month")
+// Small grey line under each "now" heading ("Most played in the last 30 days")
 .now-caption {
   display: block;
   color: $muted;
   font-size: 0.85rem;
   margin: -0.5rem 0 1rem 0;
+}
+
+// The "Last book read" caption sits below the current book, so give it room
+#now-lastbook-caption {
+  margin-top: 1.75rem;
 }

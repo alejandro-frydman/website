@@ -137,6 +137,10 @@ ul.task-list li input[type="checkbox"] {
 <div id="now-books" class="now-books">
 
 </div>
+<p><span id="now-lastbook-caption" class="now-caption">Last book read</span></p>
+<div id="now-lastbook" class="now-books">
+
+</div>
 <div id="now-updated" class="now-updated">
 
 </div>
@@ -207,6 +211,14 @@ fetch("../data/now.json", { cache: "no-cache" })
     const bookBox = document.getElementById("now-books");
     data.books.forEach(function (b) { bookBox.appendChild(makeCard(b, b.author)); });
     if (data.books.length === 0) showEmpty(bookBox, "Between books right now.");
+
+    // Last book read: one card, or hide the caption if we don't have one yet
+    const lastBox = document.getElementById("now-lastbook");
+    if (data.last_book) {
+      lastBox.appendChild(makeCard(data.last_book, data.last_book.author));
+    } else {
+      document.getElementById("now-lastbook-caption").style.display = "none";
+    }
 
     // "Last updated" line, written as e.g. "December 8, 2026"
     const parts = data.updated.split("-");

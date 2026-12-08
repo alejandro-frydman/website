@@ -52,6 +52,7 @@ if os.path.exists("data/now.json"):
 albums = previous.get("albums", [])
 films = previous.get("films", [])
 books = previous.get("books", [])
+last_book = previous.get("last_book")   # the book he finished most recently
 problems = []
 
 
@@ -217,6 +218,13 @@ try:
     # An empty list can be real (he finished a book), so we accept it
     # only if the page clearly loaded (it shows the list's name).
     if len(new_books) > 0 or "Currently Reading" in page:
+        # "Last book read": Fable's Finished list isn't in reading order,
+        # so we remember it ourselves. Any book that was "currently reading"
+        # last week but isn't anymore is the book he just finished.
+        new_titles = [b["title"] for b in new_books]
+        for old_book in books:
+            if old_book["title"] not in new_titles:
+                last_book = old_book
         books = new_books
     else:
         problems.append("Fable: page did not look right, kept previous books")
@@ -228,7 +236,8 @@ except Exception as error:
 # Only change the "updated" date when something actually changed,
 # so the job doesn't make a new commit every week for nothing.
 nothing_changed = (albums == previous.get("albums") and films == previous.get("films")
-                   and books == previous.get("books"))
+                   and books == previous.get("books")
+                   and last_book == previous.get("last_book"))
 if nothing_changed and previous.get("updated"):
     updated = previous["updated"]
 else:
@@ -239,6 +248,7 @@ result = {
     "albums": albums,
     "films": films,
     "books": books,
+    "last_book": last_book,
 }
 
 for path in OUTPUT_FILES:

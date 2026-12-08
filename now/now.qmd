@@ -28,6 +28,11 @@ What I've been listening to, watching and reading lately. This page updates itse
 ::: {#now-books .now-books}
 :::
 
+[Last book read]{#now-lastbook-caption .now-caption}
+
+::: {#now-lastbook .now-books}
+:::
+
 ::: {#now-updated .now-updated}
 :::
 
@@ -99,6 +104,14 @@ fetch("../data/now.json", { cache: "no-cache" })
     const bookBox = document.getElementById("now-books");
     data.books.forEach(function (b) { bookBox.appendChild(makeCard(b, b.author)); });
     if (data.books.length === 0) showEmpty(bookBox, "Between books right now.");
+
+    // Last book read: one card, or hide the caption if we don't have one yet
+    const lastBox = document.getElementById("now-lastbook");
+    if (data.last_book) {
+      lastBox.appendChild(makeCard(data.last_book, data.last_book.author));
+    } else {
+      document.getElementById("now-lastbook-caption").style.display = "none";
+    }
 
     // "Last updated" line, written as e.g. "December 8, 2026"
     const parts = data.updated.split("-");

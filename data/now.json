@@ -81,5 +81,11 @@
       "image": "https://img.fablecdn.net/images/cdn.fable.co/covers/9781250321763.jpg?w=300",
       "url": "https://fable.co/book/by-night-in-chile-by-roberto-bolano-9781250321763"
     }
-  ]
+  ],
+  "last_book": {
+    "title": "The Loser",
+    "author": "Thomas Bernhard",
+    "image": "https://img.fablecdn.net/images/cdn.fable.co/covers/1400077540.jpg?w=300",
+    "url": "https://fable.co/book/the-loser-by-thomas-bernhard-1400077540"
+  }
 }
