@@ -33,7 +33,7 @@ I study American politics, with a primary focus on Latino political behavior. My
 
 Before graduate school, I worked as a campaign pollster at Lake Research Partners. I graduated with a B.A. in Political Science and a minor in Latin American Studies from Washington University in St. Louis.
 
-In my free time, I love to cook, go to shows, and watch movies. Here's my [last.fm](https://www.last.fm/user/alefrydman){target="_blank"} and [Letterboxd](https://letterboxd.com/alejandrofrydm/){target="_blank"} if you're curious.
+In my free time, I love to cook, go to shows, and watch movies. If you're curious, my [now](now/now.qmd) page shows what I've been listening to, watching, and reading lately.
 
 I'm finishing my PhD in spring 2027 and am open to conversations about industry roles as a survey scientist, research scientist, or quantitative social scientist, as well as work on Latino public opinion.
 
