@@ -187,11 +187,10 @@ function showEmpty(box, message) {
 fetch("../data/now.json", { cache: "no-cache" })
   .then(function (response) { return response.json(); })
   .then(function (data) {
-    // Albums: "Album" / "Artist · 12 plays"
+    // Albums: "Album" / "Artist"
     const albumBox = document.getElementById("now-albums");
     data.albums.forEach(function (a) {
       let sub = a.artist;
-      if (a.plays) sub = sub + " · " + a.plays + (a.plays === 1 ? " play" : " plays");
       albumBox.appendChild(makeCard(a, sub));
     });
     if (data.albums.length === 0) showEmpty(albumBox, "Nothing yet.");
