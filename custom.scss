@@ -393,6 +393,7 @@ nav[role="doc-toc"] a {
 
 .now-sub {
   font-size: 0.85rem;
+  line-height: 1.35;
   color: $muted;
 }
 
@@ -432,11 +433,28 @@ nav[role="doc-toc"] a {
   margin-top: 2rem;
 }
 
-// Phones: three per row instead of five
+// Phones: three per row instead of five, slightly smaller text,
+// and a smaller book cover
 @media (max-width: 699.98px) {
   .now-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.9rem;
+    gap: 1.2rem 0.8rem;
+  }
+  .now-grid .now-title {
+    font-size: 0.85rem;
+  }
+  .now-grid .now-sub {
+    font-size: 0.78rem;
+  }
+  .now-books .now-item {
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+  }
+}
+
+// Phones: a little breathing room between the menu line and the page title
+@media (max-width: 699.98px) {
+  #title-block-header {
+    margin-top: 1rem;
   }
 }
 
@@ -451,4 +469,12 @@ nav[role="doc-toc"] a {
 // The "Last book read" caption sits below the current book, so give it room
 #now-lastbook-caption {
   margin-top: 1.75rem;
+}
+
+// Resume page on phones: an embedded PDF shows up as tiny text or a blank
+// dark box, so hide the preview and keep the "Download resume" button
+@media (max-width: 699.98px) {
+  .cv-container {
+    display: none;
+  }
 }
