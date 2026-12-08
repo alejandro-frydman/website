@@ -1,7 +1,7 @@
 # update_now.py
 #
 # Builds the data for the "now" page of the website:
-#   - his 5 most-played albums this month (from last.fm)
+#   - his 5 most-played albums in the last 30 days (from last.fm)
 #   - the last 5 films he watched (from Letterboxd)
 #   - the book(s) he is currently reading (from his Fable "Currently Reading" list)
 #
@@ -57,8 +57,7 @@ problems = []
 
 # ---------- 2. Albums from last.fm ----------
 # Uses last.fm's free API. The key is stored as a GitHub secret (LASTFM_API_KEY).
-# Shows his 5 most-played albums this calendar month. Early in a month there may
-# be fewer than 5, so in that case we count the last 30 days instead.
+# Shows his 5 most-played albums over the last 30 days (rolling window).
 
 
 def count_album_plays(since_timestamp):
@@ -99,14 +98,11 @@ if api_key == "":
     problems.append("last.fm: no LASTFM_API_KEY set, kept previous albums")
 else:
     try:
+        # Count album plays over the last 30 days (a rolling window,
+        # so the list never resets at the start of a month)
         now = datetime.now(timezone.utc)
-        start_of_month = datetime(now.year, now.month, 1, tzinfo=timezone.utc)
-        plays, images = count_album_plays(int(start_of_month.timestamp()))
-
-        # Not enough this month yet: use the last 30 days instead
-        if len(plays) < HOW_MANY:
-            thirty_days_ago = int(now.timestamp()) - 30 * 24 * 60 * 60
-            plays, images = count_album_plays(thirty_days_ago)
+        thirty_days_ago = int(now.timestamp()) - 30 * 24 * 60 * 60
+        plays, images = count_album_plays(thirty_days_ago)
 
         # Sort albums from most to least played and keep the top 5
         top = sorted(plays.items(), key=lambda pair: pair[1], reverse=True)[:HOW_MANY]

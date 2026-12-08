@@ -9,7 +9,7 @@ What I've been listening to, watching and reading lately. This page updates itse
 
 ## Listening
 
-[Most played this month]{.now-caption}
+[Most played in the last 30 days]{.now-caption}
 
 ::: {#now-albums .now-grid .now-square}
 :::
