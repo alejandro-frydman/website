@@ -3,6 +3,7 @@ project:
   output-dir: docs
   resources:
     - CNAME
+    - data/now.json   # data for the "now" page, refreshed weekly by a GitHub job
   preview:
     port: 22222
     browser: true
@@ -26,6 +27,8 @@ website:
         href: research/research.qmd
       - text: "Resume"
         href: cv/cv.qmd
+      - text: "Now"
+        href: now/now.qmd
 
 execute:
   freeze: true

@@ -1,0 +1,80 @@
+{
+  "updated": "2026-12-08",
+  "albums": [
+    {
+      "title": "Acetone",
+      "artist": "Acetone",
+      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/6e9c3beb63d06d20e6d37d1282c988c2.jpg",
+      "url": "https://www.last.fm/music/Acetone/Acetone"
+    },
+    {
+      "title": "This Is How You Smile",
+      "artist": "Helado Negro",
+      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/e56b3a0f223286363c1708f5c5d4910a.jpg",
+      "url": "https://www.last.fm/music/Helado+Negro/This+Is+How+You+Smile"
+    },
+    {
+      "title": "dance! skip! hop! (feat. Jason Roebke, Mary Halvorson & Tomas Fujiwara)",
+      "artist": "Tomeka Reid",
+      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/4128a6eb29f94943c9d206c08e625904.jpg",
+      "url": "https://www.last.fm/music/Tomeka+Reid/dance%21+skip%21+hop%21+%28feat.+Jason+Roebke%2C+Mary+Halvorson+%26+Tomas+Fujiwara%29"
+    },
+    {
+      "title": "Aerial M",
+      "artist": "Aerial M",
+      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/503e31e23d4bf51ba7fd78061d6f99aa.jpg",
+      "url": "https://www.last.fm/music/Aerial+M/Aerial+M"
+    },
+    {
+      "title": "The Writer of it All - II",
+      "artist": "En Attendant Ana",
+      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/4bb7f0f7f04d013aeea7994fd92eb7ab.jpg",
+      "url": "https://www.last.fm/music/En+Attendant+Ana/The+Writer+of+it+All+-+II"
+    }
+  ],
+  "films": [
+    {
+      "title": "Leviathan",
+      "year": "2012",
+      "director": "Lucien Castaing-Taylor, Véréna Paravel",
+      "image": "https://a.ltrbxd.com/resized/film-poster/9/9/7/9/4/99794-leviathan-0-600-0-900-crop.jpg?v=c7c49e25b5",
+      "url": "https://letterboxd.com/alejandrofrydm/film/leviathan-2012/"
+    },
+    {
+      "title": "Time Indefinite",
+      "year": "1993",
+      "director": "Ross McElwee",
+      "image": "https://a.ltrbxd.com/resized/film-poster/8/0/7/6/3/80763-time-indefinite-0-600-0-900-crop.jpg?v=cade70d006",
+      "url": "https://letterboxd.com/alejandrofrydm/film/time-indefinite/"
+    },
+    {
+      "title": "Wicker",
+      "year": "2026",
+      "director": "Eleanor Wilson, Alex Huston Fischer",
+      "image": "https://a.ltrbxd.com/resized/film-poster/1/0/8/0/8/9/2/1080892-wicker-0-600-0-900-crop.jpg?v=7bc9498e8b",
+      "url": "https://letterboxd.com/alejandrofrydm/film/wicker/"
+    },
+    {
+      "title": "Barry Lyndon",
+      "year": "1975",
+      "director": "Stanley Kubrick",
+      "image": "https://a.ltrbxd.com/resized/sm/upload/0f/r6/bn/w7/x2JQCgLjieWOwvImeGtLmuNgsrq-0-600-0-900-crop.jpg?v=9c250ee969",
+      "url": "https://letterboxd.com/alejandrofrydm/film/barry-lyndon/"
+    },
+    {
+      "title": "Cameron Winter at Carnegie Hall",
+      "year": "2026",
+      "director": "Paul Thomas Anderson",
+      "image": "https://a.ltrbxd.com/resized/film-poster/1/4/6/6/1/0/0/1466100-cameron-winter-at-carnegie-hall-0-600-0-900-crop.jpg?v=8a14e7b8b8",
+      "url": "https://letterboxd.com/alejandrofrydm/film/cameron-winter-at-carnegie-hall/"
+    }
+  ],
+  "books": [
+    {
+      "title": "By Night in Chile",
+      "author": "Roberto Bolaño",
+      "image": "https://img.fablecdn.net/images/cdn.fable.co/covers/9781250321763.jpg?w=300",
+      "url": "https://fable.co/book/by-night-in-chile-by-roberto-bolano-9781250321763"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+# Refreshes the "now" page (last 5 albums, last 5 films, current book) once a week.
+# It runs scripts/update_now.py, and commits data/now.json + docs/data/now.json
+# only if something changed. GitHub Pages then republishes the site by itself.
+
+name: Update now page
+
+on:
+  schedule:
+    - cron: "0 14 * * 1"   # every Monday at 14:00 UTC (9 AM Eastern)
+  workflow_dispatch:        # also lets you run it by hand from the Actions tab
+
+permissions:
+  contents: write           # needed to commit the updated data file
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the website code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch albums, films and book
+        env:
+          LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
+        run: python scripts/update_now.py
+
+      - name: Commit the new data if it changed
+        run: |
+          git config user.name "now-page-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/now.json docs/data/now.json
+          if git diff --cached --quiet; then
+            echo "Nothing changed this week."
+          else
+            git commit -m "Update now page"
+            git push
+          fi

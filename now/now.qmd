@@ -1,0 +1,115 @@
+---
+title: Now
+# The lists below are filled in by a small script at the bottom of this page.
+# It reads data/now.json, which a GitHub job refreshes once a week
+# (see scripts/update_now.py and .github/workflows/update-now.yml).
+---
+
+What I've been listening to, watching and reading lately. This page updates itself from my [last.fm](https://www.last.fm/user/alefrydman){target="_blank"}, [Letterboxd](https://letterboxd.com/alejandrofrydm/){target="_blank"} and [Fable](https://fable.co/book-list/9cb9f4cc-acf6-4d19-83fc-52ffd2721247){target="_blank"}.
+
+## Listening
+
+[Most played this month]{.now-caption}
+
+::: {#now-albums .now-grid .now-square}
+:::
+
+## Watching
+
+[Last five films]{.now-caption}
+
+::: {#now-films .now-grid .now-poster}
+:::
+
+## Reading
+
+[Currently reading]{.now-caption}
+
+::: {#now-books .now-books}
+:::
+
+::: {#now-updated .now-updated}
+:::
+
+```{=html}
+<script>
+// ---------- Fill the "now" page from data/now.json ----------
+// Each item becomes a small card: a cover image and a caption, linking out.
+// Text is added with textContent (never as HTML), so nothing in the data can break the page.
+
+// Build one card: <a class="now-item"><img><span class="now-title"><span class="now-sub"></a>
+function makeCard(item, subtitle) {
+  const link = document.createElement("a");
+  link.className = "now-item";
+  link.href = item.url;
+  link.target = "_blank";
+  link.rel = "noopener";
+
+  if (item.image) {
+    const img = document.createElement("img");
+    img.src = item.image;
+    img.alt = "";
+    img.loading = "lazy";
+    // If a cover fails to load, just hide it and keep the text
+    img.onerror = function () { img.style.display = "none"; };
+    link.appendChild(img);
+  }
+
+  const title = document.createElement("span");
+  title.className = "now-title";
+  title.textContent = item.title;
+  link.appendChild(title);
+
+  const sub = document.createElement("span");
+  sub.className = "now-sub";
+  sub.textContent = subtitle;
+  link.appendChild(sub);
+
+  return link;
+}
+
+// Show a short note in a section that has nothing to show
+function showEmpty(box, message) {
+  const p = document.createElement("p");
+  p.className = "now-empty";
+  p.textContent = message;
+  box.appendChild(p);
+}
+
+fetch("../data/now.json", { cache: "no-cache" })
+  .then(function (response) { return response.json(); })
+  .then(function (data) {
+    // Albums: "Album" / "Artist · 12 plays"
+    const albumBox = document.getElementById("now-albums");
+    data.albums.forEach(function (a) {
+      let sub = a.artist;
+      if (a.plays) sub = sub + " · " + a.plays + (a.plays === 1 ? " play" : " plays");
+      albumBox.appendChild(makeCard(a, sub));
+    });
+    if (data.albums.length === 0) showEmpty(albumBox, "Nothing yet.");
+
+    // Films: "Title" / "Director · Year"
+    const filmBox = document.getElementById("now-films");
+    data.films.forEach(function (f) {
+      const sub = f.director ? f.director + " · " + f.year : f.year;
+      filmBox.appendChild(makeCard(f, sub));
+    });
+    if (data.films.length === 0) showEmpty(filmBox, "Nothing yet.");
+
+    // Books: "Title" / "Author"
+    const bookBox = document.getElementById("now-books");
+    data.books.forEach(function (b) { bookBox.appendChild(makeCard(b, b.author)); });
+    if (data.books.length === 0) showEmpty(bookBox, "Between books right now.");
+
+    // "Last updated" line, written as e.g. "December 8, 2026"
+    const parts = data.updated.split("-");
+    const date = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+    document.getElementById("now-updated").textContent =
+      "Last updated " + date.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" }) + ".";
+  })
+  .catch(function () {
+    document.getElementById("now-updated").textContent =
+      "Couldn't load the lists right now. Try the links above.";
+  });
+</script>
+```

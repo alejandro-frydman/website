@@ -29,8 +29,8 @@ $font-family-sans-serif: 'Arimo', Arial, Helvetica, sans-serif;
 $headings-font-family: 'Arimo', Arial, Helvetica, sans-serif;
 $headings-font-weight: 400;
 
-// Sizes (15px body text)
-$font-size-root: 15px;
+// Sizes (17px body text)
+$font-size-root: 17px;
 $font-size-base: 1rem;
 $h1-font-size: 2rem;
 $h2-font-size: 1.35rem;
@@ -109,7 +109,7 @@ a {
 // Quarto's "trestles" layout puts photo + links in .about-entity
 // and the About text in .about-contents. We make the left column narrow.
 div.quarto-about-trestles .about-entity {
-  flex: 0 0 18em;
+  flex: 0 0 20em;
   align-items: flex-start;
   text-align: left;
   padding-right: 2em;
@@ -117,7 +117,7 @@ div.quarto-about-trestles .about-entity {
 
 // Square photo, no frame or shadow
 div.quarto-about-trestles .about-entity .about-image {
-  width: 18em !important;   // !important beats the inline width Quarto adds
+  width: 20em !important;   // !important beats the inline width Quarto adds
   aspect-ratio: 1 / 1;
   object-fit: cover;
   object-position: center;
@@ -346,4 +346,104 @@ nav[role="doc-toc"] a {
     flex-direction: row;
     margin-left: -0.8rem !important;  // line the first link up with the name (beats Bootstrap ms-auto)
   }
+}
+
+// ---------- "Now" page (now/now.qmd) ----------
+// Rows of small covers with a title and subtitle under each.
+.now-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1.2rem;
+  margin-bottom: 1rem;
+}
+
+.now-item {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: $ink;
+
+  img {
+    width: 100%;
+    object-fit: cover;
+    background-color: $panel;   // grey box while the image loads
+    margin-bottom: 0.5rem;
+  }
+
+  &:hover .now-title {
+    color: $accent;
+    text-decoration: underline;
+    text-decoration-color: $accent;
+  }
+}
+
+// Album covers are square, film posters are tall
+.now-square .now-item img { aspect-ratio: 1 / 1; }
+.now-poster .now-item img { aspect-ratio: 2 / 3; }
+
+.now-title {
+  font-size: 0.92rem;
+  line-height: 1.35;
+  // Long album names: show at most two lines
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.now-sub {
+  font-size: 0.85rem;
+  color: $muted;
+}
+
+// Current book: cover on the left, title and author on the right
+.now-books {
+  .now-item {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    column-gap: 1.2rem;
+    align-items: start;
+    margin-bottom: 1rem;
+    max-width: 32rem;
+
+    img {
+      grid-row: 1 / span 2;
+      aspect-ratio: 2 / 3;
+      margin-bottom: 0;
+    }
+  }
+  // Title and author always in the right-hand column, stacked at the top
+  .now-item {
+    grid-template-rows: auto 1fr;
+  }
+  .now-title,
+  .now-sub {
+    grid-column: 2;
+  }
+  .now-title {
+    font-size: 1.05rem;
+  }
+}
+
+.now-updated,
+.now-empty {
+  color: $muted;
+  font-size: 0.85rem;
+  margin-top: 2rem;
+}
+
+// Phones: three per row instead of five
+@media (max-width: 699.98px) {
+  .now-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
+}
+
+// Small grey line under each "now" heading ("Most played this month")
+.now-caption {
+  display: block;
+  color: $muted;
+  font-size: 0.85rem;
+  margin: -0.5rem 0 1rem 0;
 }
