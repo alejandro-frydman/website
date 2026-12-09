@@ -13,13 +13,13 @@ project:
 website:
   title: "Alejandro Frydman"
   image: img/headshot.jpg
-  favicon: img/mit_logo.png
+  favicon: img/film_reel.png
   search: false
 
   navbar:
     pinned: true
     collapse: false   # always show the three menu links, never fold them into a menu button
-    background: "#efefed"
+    background: "#f7f0d8"
     right:
       - text: "Home"
         href: index.qmd
@@ -39,6 +39,7 @@ format:
       - flatly
       - custom.scss
     css: styles.css
+    include-after-body: now-spinning.html   # "Now spinning" line at the bottom of every page
     toc: false
     page-layout: full
     mainfont: "Arimo, Arial, Helvetica, sans-serif"

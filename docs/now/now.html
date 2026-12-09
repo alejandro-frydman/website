@@ -24,7 +24,7 @@ ul.task-list li input[type="checkbox"] {
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
-<link href="../img/mit_logo.png" rel="icon" type="image/png">
+<link href="../img/film_reel.png" rel="icon" type="image/png">
 <script src="../site_libs/clipboard/clipboard.min.js"></script>
 <script src="../site_libs/quarto-html/quarto.js"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
@@ -164,7 +164,16 @@ function makeCard(item, subtitle) {
     img.loading = "lazy";
     // If a cover fails to load, just hide it and keep the text
     img.onerror = function () { img.style.display = "none"; };
-    link.appendChild(img);
+
+    // The cover sits in a small box together with a vinyl disc behind it.
+    // The disc is hidden everywhere except the top album, where it peeks out (see custom.scss).
+    const cover = document.createElement("span");
+    cover.className = "now-cover";
+    const disc = document.createElement("span");
+    disc.className = "now-disc";
+    cover.appendChild(disc);
+    cover.appendChild(img);
+    link.appendChild(cover);
   }
 
   const title = document.createElement("span");
@@ -236,6 +245,38 @@ fetch("../data/now.json", { cache: "no-cache" })
 </section>
 
 </main> <!-- /main -->
+<!-- "Now spinning" line at the bottom of every page.
+     Reads the top album from data/now.json (refreshed weekly) and shows it under the page.
+     Text is added with textContent, so nothing in the data can break the page. -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  fetch("/data/now.json", { cache: "no-cache" })
+    .then(function (response) { return response.json(); })
+    .then(function (data) {
+      if (!data.albums || data.albums.length === 0) return;
+      const top = data.albums[0];
+
+      const line = document.createElement("p");
+      line.className = "now-footer";
+
+      const record = document.createElement("span");
+      record.className = "now-footer-disc";
+      record.setAttribute("aria-hidden", "true");
+      line.appendChild(record);
+
+      line.appendChild(document.createTextNode("Now spinning: "));
+      const link = document.createElement("a");
+      link.href = "/now/now.html";
+      link.textContent = top.title + " by " + top.artist;
+      line.appendChild(link);
+
+      // Put it at the end of the main page content
+      const main = document.querySelector("main") || document.body;
+      main.appendChild(line);
+    })
+    .catch(function () { /* no line if the data can't load */ });
+});
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
 window.document.addEventListener("DOMContentLoaded", function (event) {
   const toggleBodyColorMode = (bsSheetEl) => {

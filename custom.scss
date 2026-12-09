@@ -2,20 +2,20 @@
 
 // ============================================================
 // Site look: "plain page" style (Dec 2026 redesign)
-// Light grey background, plain Arial-style sans everywhere,
-// one oxblood accent used only for link underlines and lists.
+// Butter yellow background, plain Arial-style sans everywhere,
+// one tomato red accent used only for link underlines and lists.
 // ============================================================
 
 // Font: Arimo is a free Google font with the same shapes as Arial
 @import url('https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,600;0,700;1,400&display=swap');
 
 // Colors
-$paper: #efefed;        // light grey page background
-$ink: #1c1c1c;          // main text
-$muted: #5f5f5c;        // secondary text (authors, venues, nav)
-$rule-color: #d3d3cf;   // thin lines
-$panel: #e6e6e3;        // abstract box background
-$accent: #7b2d26;       // oxblood, for link underlines and link lists
+$paper: #f7f0d8;        // butter yellow page background
+$ink: #222222;          // main text
+$muted: #66604d;        // secondary text (authors, venues, nav)
+$rule-color: #e6dcbd;   // thin lines
+$panel: #efe5c4;        // abstract box background
+$accent: #c63a25;       // tomato red, for link underlines and link lists
 
 // Tell Bootstrap/Quarto to use these
 $body-bg: $paper;
@@ -476,5 +476,105 @@ nav[role="doc-toc"] a {
 @media (max-width: 699.98px) {
   .cv-container {
     display: none;
+  }
+}
+
+// ---------- Whimsy (Dec 2026): record, film strips, "now spinning" ----------
+
+// Every cover sits in a box with a (hidden) record behind it
+.now-cover {
+  position: relative;
+  display: block;
+  margin-bottom: 0.5rem;
+
+  img {
+    position: relative;   // keeps the cover above the record
+    z-index: 1;
+    display: block;
+    margin-bottom: 0 !important;
+  }
+}
+.now-disc {
+  display: none;
+}
+
+// Top album: the cover shrinks a little and a record slides out to its right
+.now-square .now-item:first-child {
+  // keep the box square so the caption lines up with the other albums
+  .now-cover {
+    aspect-ratio: 1 / 1;
+  }
+  .now-cover img {
+    width: 80%;
+    margin-top: 10%;   // centre the smaller cover vertically
+  }
+  .now-disc {
+    display: block;
+    position: absolute;
+    top: 3%;
+    left: 26%;
+    width: 74%;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    // grooves, a tomato label and a spindle hole
+    background:
+      radial-gradient(circle, $paper 0 4%, $accent 4.5% 27%, transparent 27.5%),
+      repeating-radial-gradient(circle, #1d1d1d 0 1.5%, #2c2c2c 1.5% 3%);
+    animation: now-spin 6s linear infinite;
+  }
+}
+
+// Film posters get sprocket holes along both edges, like a strip of film
+.now-poster .now-cover {
+  background-color: #222222;
+  padding: 0 12px;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 12px;
+    background: repeating-linear-gradient(to bottom,
+      transparent 0 5px, $paper 5px 11px, transparent 11px 16px);
+    background-size: 5px 100%;
+    background-repeat: no-repeat;
+    background-position: center;
+  }
+  &::before { left: 0; }
+  &::after  { right: 0; }
+}
+
+// "Now spinning: ..." line at the bottom of every page
+.now-footer {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: 1px solid $rule-color;
+  color: $muted;
+  font-size: 0.85rem;
+}
+.now-footer-disc {
+  flex: 0 0 auto;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, $paper 0 10%, $accent 12% 35%, #222222 38%);
+  animation: now-spin 4s linear infinite;
+}
+
+@keyframes now-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+// People who ask for less motion get still records
+@media (prefers-reduced-motion: reduce) {
+  .now-disc,
+  .now-footer-disc {
+    animation: none;
   }
 }

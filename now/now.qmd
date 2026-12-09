@@ -57,7 +57,16 @@ function makeCard(item, subtitle) {
     img.loading = "lazy";
     // If a cover fails to load, just hide it and keep the text
     img.onerror = function () { img.style.display = "none"; };
-    link.appendChild(img);
+
+    // The cover sits in a small box together with a vinyl disc behind it.
+    // The disc is hidden everywhere except the top album, where it peeks out (see custom.scss).
+    const cover = document.createElement("span");
+    cover.className = "now-cover";
+    const disc = document.createElement("span");
+    disc.className = "now-disc";
+    cover.appendChild(disc);
+    cover.appendChild(img);
+    link.appendChild(cover);
   }
 
   const title = document.createElement("span");

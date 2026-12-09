@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Film reel: tomato disc with five holes and a hub, film tail curling off to the right -->
+  <path d="M40 58 H62" stroke="#222222" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="30" cy="30" r="28" fill="#c63a25"/>
+  <circle cx="30" cy="30" r="4" fill="#f7f0d8"/>
+  <circle cx="30" cy="14" r="7" fill="#f7f0d8"/>
+  <circle cx="45.2" cy="25.1" r="7" fill="#f7f0d8"/>
+  <circle cx="39.4" cy="42.9" r="7" fill="#f7f0d8"/>
+  <circle cx="20.6" cy="42.9" r="7" fill="#f7f0d8"/>
+  <circle cx="14.8" cy="25.1" r="7" fill="#f7f0d8"/>
+</svg>

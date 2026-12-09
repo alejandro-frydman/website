@@ -24,7 +24,7 @@ ul.task-list li input[type="checkbox"] {
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
-<link href="../img/mit_logo.png" rel="icon" type="image/png">
+<link href="../img/film_reel.png" rel="icon" type="image/png">
 <script src="../site_libs/clipboard/clipboard.min.js"></script>
 <script src="../site_libs/quarto-html/quarto.js"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
@@ -99,7 +99,6 @@ ul.task-list li input[type="checkbox"] {
   <ul class="collapse">
   <li><a href="#published" id="toc-published" class="nav-link active" data-scroll-target="#published">Published</a></li>
   <li><a href="#working-papers" id="toc-working-papers" class="nav-link" data-scroll-target="#working-papers">Working Papers</a></li>
-  <li><a href="#works-in-progress" id="toc-works-in-progress" class="nav-link" data-scroll-target="#works-in-progress">Works in Progress</a></li>
   <li><a href="#applied-polling-public-writing" id="toc-applied-polling-public-writing" class="nav-link" data-scroll-target="#applied-polling-public-writing">Applied Polling &amp; Public Writing</a></li>
   </ul>
 </nav>
@@ -175,17 +174,6 @@ Show Abstract
 </details>
 </section>
 </section>
-<section id="works-in-progress" class="level2">
-<h2 class="anchored" data-anchor-id="works-in-progress">Works in Progress</h2>
-<div class="paper-entry">
-<section id="the-participatory-consequences-of-latino-diversity" class="level4">
-<h4 class="anchored" data-anchor-id="the-participatory-consequences-of-latino-diversity">The Participatory Consequences of Latino Diversity</h4>
-</section>
-<section id="linked-fate-for-whom-identity-scope-and-the-limits-of-latino-linked-fate-as-a-measure" class="level4">
-<h4 class="anchored" data-anchor-id="linked-fate-for-whom-identity-scope-and-the-limits-of-latino-linked-fate-as-a-measure">Linked Fate for Whom? Identity Scope and the Limits of Latino Linked Fate as a Measure</h4>
-</section>
-</div>
-</section>
 <section id="applied-polling-public-writing" class="level2">
 <h2 class="anchored" data-anchor-id="applied-polling-public-writing">Applied Polling &amp; Public Writing</h2>
 <section id="one-week-later-evaluating-our-2026-polls" class="level4 paper-entry">
@@ -205,6 +193,38 @@ Show Abstract
 </section>
 
 </main> <!-- /main -->
+<!-- "Now spinning" line at the bottom of every page.
+     Reads the top album from data/now.json (refreshed weekly) and shows it under the page.
+     Text is added with textContent, so nothing in the data can break the page. -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  fetch("/data/now.json", { cache: "no-cache" })
+    .then(function (response) { return response.json(); })
+    .then(function (data) {
+      if (!data.albums || data.albums.length === 0) return;
+      const top = data.albums[0];
+
+      const line = document.createElement("p");
+      line.className = "now-footer";
+
+      const record = document.createElement("span");
+      record.className = "now-footer-disc";
+      record.setAttribute("aria-hidden", "true");
+      line.appendChild(record);
+
+      line.appendChild(document.createTextNode("Now spinning: "));
+      const link = document.createElement("a");
+      link.href = "/now/now.html";
+      link.textContent = top.title + " by " + top.artist;
+      line.appendChild(link);
+
+      // Put it at the end of the main page content
+      const main = document.querySelector("main") || document.body;
+      main.appendChild(line);
+    })
+    .catch(function () { /* no line if the data can't load */ });
+});
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
 window.document.addEventListener("DOMContentLoaded", function (event) {
   const toggleBodyColorMode = (bsSheetEl) => {
