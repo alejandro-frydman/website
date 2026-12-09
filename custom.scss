@@ -498,32 +498,6 @@ nav[role="doc-toc"] a {
   display: none;
 }
 
-// Top album: the cover shrinks a little and a record slides out to its right
-.now-square .now-item:first-child {
-  // keep the box square so the caption lines up with the other albums
-  .now-cover {
-    aspect-ratio: 1 / 1;
-  }
-  .now-cover img {
-    width: 80%;
-    margin-top: 10%;   // centre the smaller cover vertically
-  }
-  .now-disc {
-    display: block;
-    position: absolute;
-    top: 3%;
-    left: 26%;
-    width: 74%;
-    aspect-ratio: 1 / 1;
-    border-radius: 50%;
-    // grooves, a tomato label and a spindle hole
-    background:
-      radial-gradient(circle, $paper 0 4%, $accent 4.5% 27%, transparent 27.5%),
-      repeating-radial-gradient(circle, #1d1d1d 0 1.5%, #2c2c2c 1.5% 3%);
-    animation: now-spin 6s linear infinite;
-  }
-}
-
 // Film posters get sprocket holes along both edges, like a strip of film
 .now-poster .now-cover {
   background-color: #222222;
@@ -573,7 +547,6 @@ nav[role="doc-toc"] a {
 
 // People who ask for less motion get still records
 @media (prefers-reduced-motion: reduce) {
-  .now-disc,
   .now-footer-disc {
     animation: none;
   }
