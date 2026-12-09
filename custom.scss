@@ -578,3 +578,9 @@ nav[role="doc-toc"] a {
     animation: none;
   }
 }
+
+// Reading: the cover wrapper (not the image) spans both rows, so the author sits right under the title
+.now-books .now-cover {
+  grid-row: 1 / span 2;
+  margin-bottom: 0;
+}
