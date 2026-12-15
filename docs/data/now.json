@@ -1,19 +1,12 @@
 {
-  "updated": "2026-12-08",
+  "updated": "2026-12-15",
   "albums": [
     {
       "title": "Best Collection",
       "artist": "The Nerves",
-      "plays": 56,
+      "plays": 66,
       "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/87e35e484a39a954d84019ab3e613a6e.jpg",
       "url": "https://www.last.fm/music/The+Nerves/Best+Collection"
-    },
-    {
-      "title": "86-88",
-      "artist": "Aventuras De Kirlian",
-      "plays": 35,
-      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/aab6fd7a924c5eb621ea5728b9f70345.jpg",
-      "url": "https://www.last.fm/music/Aventuras+De+Kirlian/86-88"
     },
     {
       "title": "Dynamite",
@@ -30,6 +23,13 @@
       "url": "https://www.last.fm/music/Fine/Jazz+dreams"
     },
     {
+      "title": "Alien Lanes",
+      "artist": "Guided by Voices",
+      "plays": 28,
+      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/04edc38decce18aed1b80fc9479b8044.jpg",
+      "url": "https://www.last.fm/music/Guided+by+Voices/Alien+Lanes"
+    },
+    {
       "title": "The Stars Are Insane",
       "artist": "Versus",
       "plays": 27,
@@ -38,6 +38,27 @@
     }
   ],
   "films": [
+    {
+      "title": "Violent Night 2",
+      "year": "2026",
+      "director": "Tommy Wirkola",
+      "image": "https://a.ltrbxd.com/resized/film-poster/9/7/2/1/8/7/972187-violent-night-2-0-600-0-900-crop.jpg?v=0c9c48693c",
+      "url": "https://letterboxd.com/alejandrofrydm/film/violent-night-2/"
+    },
+    {
+      "title": "The Debut",
+      "year": "2026",
+      "director": "Jesse Eisenberg",
+      "image": "https://a.ltrbxd.com/resized/film-poster/1/2/7/5/4/9/7/1275497-the-debut-2026-0-600-0-900-crop.jpg?v=76be53a57f",
+      "url": "https://letterboxd.com/alejandrofrydm/film/the-debut-2026/"
+    },
+    {
+      "title": "Edy Modica: I'm Just Like You (And It Sucks)",
+      "year": "2026",
+      "director": "Ben O'Brien",
+      "image": "https://a.ltrbxd.com/resized/film-poster/1/5/8/8/8/7/9/1588879-edy-modica-im-just-like-you-and-it-sucks-0-600-0-900-crop.jpg?v=6d3aa6d024",
+      "url": "https://letterboxd.com/alejandrofrydm/film/edy-modica-im-just-like-you-and-it-sucks/"
+    },
     {
       "title": "Leviathan",
       "year": "2012",
@@ -51,41 +72,20 @@
       "director": "Ross McElwee",
       "image": "https://a.ltrbxd.com/resized/film-poster/8/0/7/6/3/80763-time-indefinite-0-600-0-900-crop.jpg?v=cade70d006",
       "url": "https://letterboxd.com/alejandrofrydm/film/time-indefinite/"
-    },
-    {
-      "title": "Wicker",
-      "year": "2026",
-      "director": "Eleanor Wilson, Alex Huston Fischer",
-      "image": "https://a.ltrbxd.com/resized/film-poster/1/0/8/0/8/9/2/1080892-wicker-0-600-0-900-crop.jpg?v=7bc9498e8b",
-      "url": "https://letterboxd.com/alejandrofrydm/film/wicker/"
-    },
-    {
-      "title": "Barry Lyndon",
-      "year": "1975",
-      "director": "Stanley Kubrick",
-      "image": "https://a.ltrbxd.com/resized/sm/upload/0f/r6/bn/w7/x2JQCgLjieWOwvImeGtLmuNgsrq-0-600-0-900-crop.jpg?v=9c250ee969",
-      "url": "https://letterboxd.com/alejandrofrydm/film/barry-lyndon/"
-    },
-    {
-      "title": "Cameron Winter at Carnegie Hall",
-      "year": "2026",
-      "director": "Paul Thomas Anderson",
-      "image": "https://a.ltrbxd.com/resized/film-poster/1/4/6/6/1/0/0/1466100-cameron-winter-at-carnegie-hall-0-600-0-900-crop.jpg?v=8a14e7b8b8",
-      "url": "https://letterboxd.com/alejandrofrydm/film/cameron-winter-at-carnegie-hall/"
     }
   ],
   "books": [
     {
-      "title": "By Night in Chile",
-      "author": "Roberto Bolaño",
-      "image": "https://img.fablecdn.net/images/cdn.fable.co/covers/9781250321763.jpg?w=300",
-      "url": "https://fable.co/book/by-night-in-chile-by-roberto-bolano-9781250321763"
+      "title": "Invisible Cities",
+      "author": "Italo Calvino",
+      "image": "https://img.fablecdn.net/images/cdn.fable.co/covers/9780544133204.jpg?w=300",
+      "url": "https://fable.co/book/invisible-cities-by-italo-calvino-9780544133204"
     }
   ],
   "last_book": {
-    "title": "The Loser",
-    "author": "Thomas Bernhard",
-    "image": "https://img.fablecdn.net/images/cdn.fable.co/covers/1400077540.jpg?w=300",
-    "url": "https://fable.co/book/the-loser-by-thomas-bernhard-1400077540"
+    "title": "By Night in Chile",
+    "author": "Roberto Bolaño",
+    "image": "https://img.fablecdn.net/images/cdn.fable.co/covers/9781250321763.jpg?w=300",
+    "url": "https://fable.co/book/by-night-in-chile-by-roberto-bolano-9781250321763"
   }
 }
