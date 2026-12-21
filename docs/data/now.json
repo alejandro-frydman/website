@@ -1,12 +1,19 @@
 {
-  "updated": "2026-12-15",
+  "updated": "2026-12-21",
   "albums": [
     {
       "title": "Best Collection",
       "artist": "The Nerves",
-      "plays": 66,
+      "plays": 64,
       "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/87e35e484a39a954d84019ab3e613a6e.jpg",
       "url": "https://www.last.fm/music/The+Nerves/Best+Collection"
+    },
+    {
+      "title": "pb band live 25 at power station",
+      "artist": "Panda Bear",
+      "plays": 34,
+      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/aa672d2b400171f25b854ad4e9996496.jpg",
+      "url": "https://www.last.fm/music/Panda+Bear/pb+band+live+25+at+power+station"
     },
     {
       "title": "Dynamite",
@@ -14,13 +21,6 @@
       "plays": 30,
       "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/15afc61598b677acd386c1d4b3289a02.jpg",
       "url": "https://www.last.fm/music/Stina+Nordenstam/Dynamite"
-    },
-    {
-      "title": "Jazz dreams",
-      "artist": "Fine",
-      "plays": 29,
-      "image": "https://lastfm-img.freetls.fastly.net/i/u/300x300/81f42b22e5d2692990605deb498ad035.jpg",
-      "url": "https://www.last.fm/music/Fine/Jazz+dreams"
     },
     {
       "title": "Alien Lanes",
@@ -39,6 +39,27 @@
   ],
   "films": [
     {
+      "title": "Mad Bills to Pay (or Destiny, dile que no soy malo)",
+      "year": "2025",
+      "director": "Joel Alfonso Vargas",
+      "image": "https://a.ltrbxd.com/resized/film-poster/1/2/8/4/1/4/2/1284142-mad-bills-to-pay-or-destiny-dile-que-no-soy-0-600-0-900-crop.jpg?v=390dd34bec",
+      "url": "https://letterboxd.com/alejandrofrydm/film/mad-bills-to-pay-or-destiny-dile-que-no-soy/"
+    },
+    {
+      "title": "Gail Daughtry and the Celebrity Sex Pass",
+      "year": "2026",
+      "director": "David Wain",
+      "image": "https://a.ltrbxd.com/resized/film-poster/1/3/5/3/4/0/8/1353408-gail-daughtry-and-the-celebrity-sex-pass-0-600-0-900-crop.jpg?v=cd9d330b88",
+      "url": "https://letterboxd.com/alejandrofrydm/film/gail-daughtry-and-the-celebrity-sex-pass/"
+    },
+    {
+      "title": "La Gradiva",
+      "year": "2026",
+      "director": "Marine Atlan",
+      "image": "https://a.ltrbxd.com/resized/film-poster/1/0/4/1/1/3/9/1041139-la-gradiva-0-600-0-900-crop.jpg?v=c4e64935fa",
+      "url": "https://letterboxd.com/alejandrofrydm/film/la-gradiva/"
+    },
+    {
       "title": "Violent Night 2",
       "year": "2026",
       "director": "Tommy Wirkola",
@@ -51,41 +72,13 @@
       "director": "Jesse Eisenberg",
       "image": "https://a.ltrbxd.com/resized/film-poster/1/2/7/5/4/9/7/1275497-the-debut-2026-0-600-0-900-crop.jpg?v=76be53a57f",
       "url": "https://letterboxd.com/alejandrofrydm/film/the-debut-2026/"
-    },
-    {
-      "title": "Edy Modica: I'm Just Like You (And It Sucks)",
-      "year": "2026",
-      "director": "Ben O'Brien",
-      "image": "https://a.ltrbxd.com/resized/film-poster/1/5/8/8/8/7/9/1588879-edy-modica-im-just-like-you-and-it-sucks-0-600-0-900-crop.jpg?v=6d3aa6d024",
-      "url": "https://letterboxd.com/alejandrofrydm/film/edy-modica-im-just-like-you-and-it-sucks/"
-    },
-    {
-      "title": "Leviathan",
-      "year": "2012",
-      "director": "Lucien Castaing-Taylor, Véréna Paravel",
-      "image": "https://a.ltrbxd.com/resized/film-poster/9/9/7/9/4/99794-leviathan-0-600-0-900-crop.jpg?v=c7c49e25b5",
-      "url": "https://letterboxd.com/alejandrofrydm/film/leviathan-2012/"
-    },
-    {
-      "title": "Time Indefinite",
-      "year": "1993",
-      "director": "Ross McElwee",
-      "image": "https://a.ltrbxd.com/resized/film-poster/8/0/7/6/3/80763-time-indefinite-0-600-0-900-crop.jpg?v=cade70d006",
-      "url": "https://letterboxd.com/alejandrofrydm/film/time-indefinite/"
     }
   ],
-  "books": [
-    {
-      "title": "Invisible Cities",
-      "author": "Italo Calvino",
-      "image": "https://img.fablecdn.net/images/cdn.fable.co/covers/9780544133204.jpg?w=300",
-      "url": "https://fable.co/book/invisible-cities-by-italo-calvino-9780544133204"
-    }
-  ],
+  "books": [],
   "last_book": {
-    "title": "By Night in Chile",
-    "author": "Roberto Bolaño",
-    "image": "https://img.fablecdn.net/images/cdn.fable.co/covers/9781250321763.jpg?w=300",
-    "url": "https://fable.co/book/by-night-in-chile-by-roberto-bolano-9781250321763"
+    "title": "Invisible Cities",
+    "author": "Italo Calvino",
+    "image": "https://img.fablecdn.net/images/cdn.fable.co/covers/9780544133204.jpg?w=300",
+    "url": "https://fable.co/book/invisible-cities-by-italo-calvino-9780544133204"
   }
 }
